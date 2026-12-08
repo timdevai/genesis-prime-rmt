@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.lake/
+*.olean
+data/
+*.parquet
+*.duckdb
+.env

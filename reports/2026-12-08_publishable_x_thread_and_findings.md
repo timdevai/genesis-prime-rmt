@@ -1,0 +1,81 @@
+# Publishable Findings, Shareable X Thread Drafts, & Cross-Field Implications (`2026-12-08`)
+
+> **Human Review Gate:** Drafts below are prepared for Tim's review and approval before posting anywhere externally. Every number and claim boundary is verified against `claim-verifier` (`eaa4fd3f`) and literature scouts (`530f992c`, `6bfd6cba`).
+
+---
+
+## Verified Breakthroughs & Exact Boundaries Across Fields
+
+### 1. Random Matrix Theory + Deterministic Frame Theory (`CONJ-002`: Goldilocks Window `sqrt(X) << q << X`)
+* **What happens:** Construct the `K x P` normalized Legendre-symbol frame `M_{ij} = (p_j | q_i) / ||row_i||_2` over primes `p_j <= X`. Three distinct regimes appear across `(T=4000, K=120)` and `(T=10000, K=200)`:
+  1. **`q < sqrt(X)`:** Off-diagonal RMS is low (`0.848 / sqrt(T)`), but the omitted prime-square Chebyshev bias `-(1/2)*pi(sqrt(X))` pulls a deterministic rank-1 BBP outlier below the Marchenko-Pastur edge `(1 - sqrt(K/P))^2` whenever `16*K*P < pi_sqrt^2*(K-1)^2`, inflating condition number (`1.9997` vs random `1.7431` at `T=10k, K=200`).
+  2. **Goldilocks Window (`sqrt(X) << q << X`, `log q / log X in [0.65, 0.91]`):** Pairwise conductors `q_i * q_j > X` (`u = q_med^2 / X >= 2.0`) collapse the Chebyshev rank-1 alignment (`|v0 . 1|`: `0.905 -> 0.011`) and eliminate mean bias (`rho ~ 0`), **while single moduli `q < X` retain sub-random prime-modulus variance (`off_rms * sqrt(T) = 0.8858`)**. Result: **the deterministic `K x K` Gram condition number drops `-4.7s` to `-6.8s` below random Rademacher coins (`1.6488` vs `1.7431 +- 0.0139` at `T=10k, K=200`)** across `10/10` disjoint non-overlapping prime blocks, and bulk spacing recovers GOE universality (`KS_p = 0.962` at `X=1M, q_min=3500`).
+  3. **`q > X`:** Both bias and Montgomery variance suppression saturate back to standard Rademacher/MP behavior (`off_rms * sqrt(T) = 0.9945`, `cond = 1.7469`).
+* **Exact scope limit (`claim-verifier` check):** Beats i.i.d. Rademacher strictly on `K x K` Frame Potential `Tr(G^2)` (`goldilocks_frame_potential_saving` Lean-proved) and frame conditioning `kappa(G)`. It does **not** beat Rademacher on external isotropic `d=40` Johnson-Lindenstrauss subspace embedding or time-permuted `FF_49` covariance Frobenius norm (`0.1497 vs 0.1414`), because external vectors randomize cross-row phase interactions.
+
+### 2. Analytic Number Theory + Spectral Physics (`CONJ-001` + `CONJ-003` `Omega(n)` Square Conservation)
+* **Universal `q^2 / X` Data Collapse (`X = 200k..2M`):** Rescaling `q` by `u = q_med^2 / X` collapses `rho / rho_pred` onto one scale-invariant transition curve crossing `0.49..0.55` right at `u ~= 1.63..1.74` (`K_crit(X) ~ 4 * ln X`, staying near `166..178` even at `X = 10^18`).
+* **`Pi(X)` Prime-Square Cancellation (`4/4` scales `200k..2M`):** Adding `+(1/2)*pi(sqrt(X))` kills the rank-1 outlier cleanly (`rho_Pi = -0.000005`, `ev0 = 0.9720 > MP_lo = 0.9542` at `X=2M`), formalized two-sided in [ConjectureTheorems.lean](../lean/ConjectureTheorems.lean) (`conj001_prime_square_debiasing`).
+* **Almost-Prime `Omega(n)` Square-Conservation Flip (`X = 500k, K = 160`):**
+  * All `4` `Squarefree_Odd` families (`Omega = 1, 2, 3, 4`) yield negative mean correlations (`-0.00124, -0.00111, -0.00082, -0.00046`) and bottom BBP outliers (`ev0 = 0.7928, 0.8169, 0.8391, 0.7959 < MP_lo`).
+  * Removing just `125` prime squares `p^2` in `Omega = 2` (`86,282 -> 86,157`) shifts `rho` by exact `-125/86282 = -0.001449` (`+0.000330 -> -0.001113`), Lean-proved in `square_conservation_sign_flip`.
+  * Conversely, `All_Odd Omega = 4` (`34,161` integers including `p1^2 * p2^2` squares) flips violently positive (`rho = +0.002779`) and erupts with a **top BBP outlier `ev_max = 1.4585 >> MP_hi = 1.1416` (`|vmax . 1| = 0.981`)**.
+
+### 3. Lean 4 Formalization (`grh-compact` + `28` Custom Theorems) & Quant Finance Tools (`QMC` `41.1x` + `backtest_core.py`)
+* **Local `grh-compact` Build:** `lake build Main` (`9,841` jobs, `exit 0`), `scripts\PrintAxioms.lean` strictly `[propext, Classical.choice, Quot.sound]`, Mathlib `(_root_.RiemannHypothesis : Prop) = _root_.RiemannZetaZerosOnLine := rfl`.
+* **Custom `0`-`sorry` Lean 4 Library (`28` theorems):** `GenesisTheorems.lean` (`11`), `ConjectureTheorems.lean` (`10`), `MasonStothers.lean` (`1`), `FinanceLaws.lean` (`6`).
+* **Verified Financial Engineering:** [backtest_core.py](../genesis/backtest_core.py) enforces self-financing excess invariance (eradicating unfinanced `lev * RF` cash leaks and `2,379` weekend `SPY` rows); [risk_qmc_engine.py](../genesis/risk_qmc_engine.py) delivers `8.97x` (`N=512`) -> **`41.10x` (`N=8,192`)** basket option RMSE speedup (`Halton_RMSE = 0.00347` vs `MC_RMSE = 0.14252`) and cuts long-only `11`-ETF GMVP vol to `0.01444` (`CVaR 95% = 0.00676`).
+
+---
+
+## Ready-to-Review X Thread (`@__alpoge__` Quote/Reply Opener + Visual Cards, `1/6` to `6/6`)
+
+> Note: Designed to **quote-tweet or reply to `@__alpoge__`'s announcement**. Post `1/6` starts plain-English with `<GITHUB_URL>` up front explaining what was checked and discovered; `2/6`..`6/6` reply underneath showing what it does and what fields it helps. Every post is `<= 274` effective characters and pairs with a matching 16:9 PNG in `FIGURES/`.
+
+### Post `1/6` (Quote/Reply to `@__alpoge__` — Plain Intro + Verification + GitHub Link)
+*Attach:* [post1_verified_stack_scorecard.png](../figures/post1_verified_stack_scorecard.png)
+> Built your 9,841-step `grh-compact` proof (`72fead1`): 0 errors, standard axioms, matches Mathlib (`rfl`). (`statements_only` still has `sorry=1`/file.)
+>
+> Testing primes also revealed a zone beating coin flips. Code & 28 Lean proofs: `<GITHUB_URL>`
+>
+> 1/6
+
+### Post `2/6` (What It Is: The Goldilocks Zone `CONJ-002`)
+*Attach:* [post2_goldilocks_zone.png](../figures/post2_goldilocks_zone.png)
+> Plain version: build a grid checking if primes `p <= X` leave square remainders mod test primes `q`.
+>
+> Coin flips (`+/-1`) are the benchmark for random rows. Yet for `sqrt(X) << q << X`, primes beat coin conditioning by 4.7-6.8 sigma (1.6488 vs 1.7431, 10/10 blocks).
+>
+> 2/6
+
+### Post `3/6` (How It Works: Signal Processing & Math Fix `CONJ-001`)
+*Attach:* [post3_pi_cancellation_and_collapse.png](../figures/post3_pi_cancellation_and_collapse.png)
+> Useful for deterministic signal/codebook frames:
+> - Small `q < sqrt(X)` miss prime squares, causing a bottom bias outlier. Adding `+(1/2)pi(sqrt(X))` kills it (`-0.000743` -> `-0.000005` at 2M).
+> - Huge `q > X` match coin flips (1.7469). Only the middle wins.
+>
+> 3/6
+
+### Post `4/6` (Almost-Prime Mirror Discovery `CONJ-003`)
+*Attach:* [post4_omega_mirror_bbp.png](../figures/post4_omega_mirror_bbp.png)
+> Surprise across integers <= 500k grouped by prime-factor count:
+> - Strip squares (`p^2`), and 1-4 factors all keep a negative bias below random.
+> - Keep squares in 4-factor numbers (`p1^2*p2^2`), and an upside-down spike erupts (`1.4585` vs `1.1416`).
+>
+> 4/6
+
+### Post `5/6` (Finance & Derivatives Application `QMC` `41.1x` + Honest Limits)
+*Attach:* [post5_qmc_41x_and_backtest_reality.png](../figures/post5_qmc_41x_and_backtest_reality.png)
+> Applied to finance:
+> - No market timing alpha (0/34 backtests beat 10 bps fees after fixing fake leverage & dividend bugs in `backtest_core`).
+> - Combining `QIS_2022` covariance + prime-base Halton QMC cut 11-ETF option pricing RMSE 41.1x at N=8,192 (`$0.00347` vs `$0.1425`).
+>
+> 5/6
+
+### Post `6/6` (Cross-Field Uses + Open Bridge + 28 Lean 4 Theorems)
+*Attach:* [post6_cross_field_roadmap.png](../figures/post6_cross_field_roadmap.png)
+> What this unlocks: tighter `K x K` deterministic frames (NOT generic sketching), clean tail-risk/QMC pricing, and 28 zero-sorry Lean 4 theorems on spectral thresholds, square flips, and fee hurdles.
+>
+> Open math challenge: prove the closed-form GRH zero-sum bound!
+>
+> 6/6
