@@ -28,48 +28,44 @@
 
 ---
 
-## Ready-to-Post X Thread (`1/4` to `4/4` — Normie Version, No Finance, 1 Equation)
+## Ready-to-Post X Thread (`1/4` to `4/4` — Natural / Plain-English Version)
 
 > **Live GitHub Repo:** `https://github.com/timdevai/genesis-prime-rmt`
-> **Note:** Written for general X readers (quote-tweet or reply to `@__alpoge__`). Math readers get the full formalization, `28` Lean 4 theorems, and specs in the repo; X posts stick strictly to what we did, what it found, `1` equation, what it means, and what it can change (`<= 279` chars, `t.co=23`).
+> **Note:** Written to read like a real person (no AI bullet lists or jargon) as a quote-tweet or reply to `@__alpoge__`. Full math specs and `28` Lean 4 proofs live on GitHub.
 
 ### Post `1/4` (Hook + GitHub Link)
 *Attach:* [post1_verified_stack_scorecard.png](../figures/post1_verified_stack_scorecard.png)
-> Verified your Lean GRH proof locally (9,841 steps, 0 errors, standard axioms).
+> Verified all 9,841 Lean steps of your GRH proof locally (0 errors, standard axioms).
 >
-> So I wanted to test primes vs. fair coin flips (+/-1). Turns out coin flips are wrong in one window...
+> Got curious and pitted primes head-to-head against pure +/-1 coin flips. Turns out coin flips aren't always the ceiling...
 >
-> Code & Lean proofs: https://github.com/timdevai/genesis-prime-rmt
+> Repo: https://github.com/timdevai/genesis-prime-rmt
 >
 > 1/4
 
 ### Post `2/4` (What We Did & Found + 1 Equation)
 *Attach:* [post2_goldilocks_zone.png](../figures/post2_goldilocks_zone.png)
-> What we did & found:
+> Took primes <= X and built a +1/-1 grid from square remainders mod test primes q:
 >
-> Built a +/-1 table asking if primes p <= X leave squares mod test primes q:
 > M_ij = (p_j | q_i) / sqrt(P)
 >
-> Coin flips average 1.743 spacing. In one middle window (sqrt(X) << q << X), primes drop to 1.649 across 10/10 blocks (-4.7 to -6.8 sigma).
+> Coin flips average 1.743 spacing. In one sweet spot (sqrt(X) << q << X), primes drop to 1.649 across 10/10 blocks (-4.7 to -6.8 sigma).
 >
 > 2/4
 
-### Post `3/4` (What It Means — Coin Flips Used To Do This, Not Anymore)
+### Post `3/4` (What It Means)
 *Attach:* [post3_pi_cancellation_and_collapse.png](../figures/post3_pi_cancellation_and_collapse.png)
-> What this actually means:
+> In plain English, coin flips used to be the benchmark when you wanted rows of +1/-1s to stay out of each other's way. You just rolled random noise (~1.743) and saved your seed.
 >
-> Coin flips (+/-1) used to be the ceiling for spacing rows cleanly apart, stuck near 1.743 with random jitter and saved seeds.
->
-> Not anymore in this prime window: deterministic remainders hit 1.649 cleanly with zero randomness.
+> Not in that prime window. Primes beat coin spacing (1.649) with zero coin flips at all.
 >
 > 3/4
 
 ### Post `4/4` (What It Can Lead To & Change)
 *Attach:* [post4_normie_what_changes.png](../figures/post4_normie_what_changes.png)
-> What this can lead to & change:
-> - Tighter deterministic codebooks for wireless/radar signals without storing random tables
-> - Zero-seed +/-1 grids any machine reproduces identically (on KxK frames, not arbitrary data)
-> - New bridge from L-functions to orthogonal frames
+> Why care? When radio, radar, or code needs +1/-1 patterns that don't blur together, you don't need random seeds or luck in that prime window anymore.
+>
+> Won't help on messy outside data. All proofs & code are on GitHub for the math crowd.
 >
 > 4/4
 
