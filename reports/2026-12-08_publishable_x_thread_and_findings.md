@@ -36,7 +36,7 @@
 *Attach:* [post1_verified_stack_scorecard.png](../figures/post1_verified_stack_scorecard.png)
 > Verified your Lean GRH proof locally (9,841 steps, 0 errors, standard axioms, Mathlib rfl).
 >
-> So I wanted to test primes against beating fair coin flips (+/-1). Turns out coin flips are wrong in one window...
+> So I wanted to test primes vs. fair coin flips (+/-1). Turns out coin flips are wrong in one window...
 >
 > Code & 28 Lean proofs: `<GITHUB_URL>`
 >
