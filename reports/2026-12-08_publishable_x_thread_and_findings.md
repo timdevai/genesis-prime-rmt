@@ -63,9 +63,9 @@
 
 ### Post `4/4` (What It Can Lead To & Change)
 *Attach:* [post4_normie_what_changes.png](../figures/post4_normie_what_changes.png)
-> Why care? When radio, radar, or code needs +1/-1 patterns that don't blur together, you don't need random seeds or luck in that prime window anymore.
+> Why does this matter? Phone signals, Wi-Fi, and radar have to keep messages from talking over each other. Random coin flips were the gold standard for that. Now primes beat them cleanly.
 >
-> Won't help on messy outside data. All proofs & code are on GitHub for the math crowd.
+> Won't help on messy outside data. All proofs & code are on GitHub.
 >
 > 4/4
 

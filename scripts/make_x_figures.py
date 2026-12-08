@@ -313,11 +313,11 @@ def make_post4_normie_impact() -> None:
 
     cards = [
         (4, 16, 28.5, 58, GREEN, "1. Cleaner Signals",
-         "Radio, Wi-Fi, and radar all use\n+1/-1 patterns to keep signals\nfrom blurring into each other.\n\nIn this prime window, primes\nstay further apart than pure\ncoin flips (1.649 vs 1.743,\n-4.7 to -6.8 sigma)."),
-        (35.75, 16, 28.5, 58, BLUE, "2. Zero Random Dice",
-         "Coin flips change slightly\nevery time you roll them and\nforce you to save random seeds.\n\nPrimes give the exact same\nultra-clean +1/-1 pattern on\nany machine, with zero luck\nor stored random tables."),
+         "Phone signals, Wi-Fi, and radar\nall have to keep messages from\ntalking over each other.\n\nIn this prime window, primes\nstay cleaner than pure coin\nflips (1.649 vs 1.743,\n-4.7 to -6.8 sigma)."),
+        (35.75, 16, 28.5, 58, BLUE, "2. Zero Random Chance",
+         "Coin flips change a little\nevery time you roll them and\nalways rely on luck.\n\nPrimes give the exact same\ncleaner spacing on every\nmachine, with zero\nrandomness at all."),
         (67.5, 16, 28.5, 58, AMBER, "3. Honest Limits",
-         "Where it stops:\n- Works on self-contained prime\n  grids only\n- Does NOT beat coins on messy\n  real-world outside data\n\nFor the math crowd: all math\ncode & 28 Lean proofs are open."),
+         "Where it stops:\n- Self-contained prime\n  grids only\n- Does NOT beat coins on messy\n  real-world outside data\n\nAll math code & 28 Lean proofs\nare open on GitHub."),
     ]
     for x, y, w, h, col, title, body in cards:
         rect = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=1.2", facecolor=PANEL, edgecolor=col, linewidth=2.3)
