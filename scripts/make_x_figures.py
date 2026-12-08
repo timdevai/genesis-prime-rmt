@@ -300,6 +300,37 @@ def make_post6_roadmap() -> None:
     plt.close(fig)
 
 
+def make_post4_normie_impact() -> None:
+    fig, ax = plt.subplots(figsize=(12, 6.75), dpi=150)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.axis("off")
+
+    ax.text(50, 92, "What This Window Can Lead To & Change",
+            ha="center", va="center", fontsize=17.5, fontweight="bold", color=TEXT)
+    ax.text(50, 85, "Plain-English impacts of beating +/-1 coin flips using deterministic prime numbers",
+            ha="center", va="center", fontsize=11.8, color=MUTED)
+
+    cards = [
+        (4, 16, 28.5, 58, GREEN, "1. Tighter Signal Grids",
+         "Wireless, radar, and sensor\ncodebooks rely on spreading\nchannels cleanly apart.\n\nInstead of tuning random\ncoin-flip tables, prime rows\nbeat random spacing by\n4.7 to 6.8 sigma."),
+        (35.75, 16, 28.5, 58, BLUE, "2. Zero-Luck Blueprints",
+         "Random coin grids need\nstored seeds and jitter\nfrom run to run.\n\nPrimes generate the exact\nsame super-even +/-1 grid\non any machine with\nzero randomness."),
+        (67.5, 16, 28.5, 58, AMBER, "3. Limits & Open Bridge",
+         "Honest boundaries:\n- Beats coin flips on KxK grids\n- Not for generic arbitrary data\n\nNext math frontier:\nProve why this Goldilocks\nzone cancels bias while\nkeeping noise below 1."),
+    ]
+    for x, y, w, h, col, title, body in cards:
+        rect = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=1.2", facecolor=PANEL, edgecolor=col, linewidth=2.3)
+        ax.add_patch(rect)
+        ax.text(x + 2, y + h - 4, title, fontsize=13, fontweight="bold", color=col, va="top")
+        ax.text(x + 2, y + h - 13, body, fontsize=10.3, color=TEXT, va="top", linespacing=1.42, parse_math=False)
+
+    ax.text(50, 6.5, "Full math code, spectral proofs & 28 Lean 4 theorems open at github.com/timdevai/genesis-prime-rmt",
+            ha="center", va="center", fontsize=10.3, color=MUTED)
+    fig.savefig(FIG / "post4_normie_what_changes.png", bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+
+
 def main() -> None:
     gold_all = json.loads((ROOT / "results" / "conj001_goldilocks_super_mp.json").read_text(encoding="utf-8"))
     dt = json.loads((ROOT / "results" / "conj001_double_transition.json").read_text(encoding="utf-8"))
@@ -311,7 +342,8 @@ def main() -> None:
     make_post4_omega_mirror(gold_all)
     make_post5_finance(cf)
     make_post6_roadmap()
-    print("GENERATED 6 X THREAD FIGURES IN", FIG)
+    make_post4_normie_impact()
+    print("GENERATED 7 X THREAD FIGURES IN", FIG)
 
 
 if __name__ == "__main__":

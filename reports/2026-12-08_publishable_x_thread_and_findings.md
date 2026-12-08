@@ -28,19 +28,54 @@
 
 ---
 
-## Ready-to-Review X Thread (`@__alpoge__` Quote/Reply Opener + Visual Cards, `1/6` to `6/6`)
+## Ready-to-Post X Thread (`1/4` to `4/4` — Normie Version, No Finance, 1 Equation)
 
-> Note: Designed to **quote-tweet or reply to `@__alpoge__`'s announcement**. Post `1/6` hooks with the GRH verification + "coin flips are wrong in one window..." teaser and `<GITHUB_URL>`; `2/6` shows the Goldilocks curve; `3/6` translates what changes underneath the math ("coin flips used to do X, not anymore since..."); `4/6`..`6/6` show the `Omega(n)` mirror, finance precision (`41.1x`), and next steps. Every post is `<= 279` effective characters (`URL = 23`).
+> **Live GitHub Repo:** `https://github.com/timdevai/genesis-prime-rmt`
+> **Note:** Written for general X readers (quote-tweet or reply to `@__alpoge__`). Math readers get the full formalization, `28` Lean 4 theorems, and specs in the repo; X posts stick strictly to what we did, what it found, `1` equation, what it means, and what it can change (`<= 279` chars, `t.co=23`).
 
-### Post `1/6` (Quote/Reply to `@__alpoge__` — Hook + Verification + GitHub Link)
+### Post `1/4` (Hook + GitHub Link)
 *Attach:* [post1_verified_stack_scorecard.png](../figures/post1_verified_stack_scorecard.png)
-> Verified your Lean GRH proof locally (9,841 steps, 0 errors, standard axioms, Mathlib rfl).
+> Verified your Lean GRH proof locally (9,841 steps, 0 errors, standard axioms).
 >
 > So I wanted to test primes vs. fair coin flips (+/-1). Turns out coin flips are wrong in one window...
 >
-> Code & 28 Lean proofs: `<GITHUB_URL>`
+> Code & Lean proofs: https://github.com/timdevai/genesis-prime-rmt
 >
-> 1/6
+> 1/4
+
+### Post `2/4` (What We Did & Found + 1 Equation)
+*Attach:* [post2_goldilocks_zone.png](../figures/post2_goldilocks_zone.png)
+> What we did & found:
+>
+> Built a +/-1 table asking if primes p <= X leave squares mod test primes q:
+> M_ij = (p_j | q_i) / sqrt(P)
+>
+> Coin flips average 1.743 spacing. In one middle window (sqrt(X) << q << X), primes drop to 1.649 across 10/10 blocks (-4.7 to -6.8 sigma).
+>
+> 2/4
+
+### Post `3/4` (What It Means — Coin Flips Used To Do This, Not Anymore)
+*Attach:* [post3_pi_cancellation_and_collapse.png](../figures/post3_pi_cancellation_and_collapse.png)
+> What this actually means:
+>
+> Coin flips (+/-1) used to be the ceiling for spacing rows cleanly apart, stuck near 1.743 with random jitter and saved seeds.
+>
+> Not anymore in this prime window: deterministic remainders hit 1.649 cleanly with zero randomness.
+>
+> 3/4
+
+### Post `4/4` (What It Can Lead To & Change)
+*Attach:* [post4_normie_what_changes.png](../figures/post4_normie_what_changes.png)
+> What this can lead to & change:
+> - Tighter deterministic codebooks for wireless/radar signals without storing random tables
+> - Zero-seed +/-1 grids any machine reproduces identically (on KxK frames, not arbitrary data)
+> - New bridge from L-functions to orthogonal frames
+>
+> 4/4
+
+---
+
+## Archive: Extended 6-Post Technical Breakdown (`Omega(n)` + Finance QMC)
 
 ### Post `2/6` (Show the Data — Goldilocks Window `CONJ-002`)
 *Attach:* [post2_goldilocks_zone.png](../figures/post2_goldilocks_zone.png)
