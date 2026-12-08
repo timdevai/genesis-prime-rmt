@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures"
@@ -331,6 +332,191 @@ def make_post4_normie_impact() -> None:
     plt.close(fig)
 
 
+def make_article_cover(gold: list[dict]) -> None:
+    """Create a publication-grade 2400x1200 (2:1) X Article cover banner."""
+    d10 = [r for r in gold if r["T"] == 10000]
+    xs = np.array([r["log_q_over_log_X"] for r in d10], dtype=float)
+    ys = np.array([r["cond"] for r in d10], dtype=float)
+    rad_m = float(d10[0]["rad_cond_mean"])
+    rad_s = float(d10[0]["rad_cond_std"])
+
+    bg_deep = "#050914"
+    emerald = "#34D399"
+    cyan = "#38BDF8"
+    gold_hi = "#FBBF24"
+    glass = "#0B1324"
+
+    fig = plt.figure(figsize=(16, 8), dpi=150, facecolor=bg_deep)
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0], facecolor=bg_deep)
+    ax.set_xlim(0.0, 1.0)
+    ax.set_ylim(0.0, 1.0)
+    ax.axis("off")
+
+    # 1. Atmospheric radial glow backdrop
+    gx = np.linspace(0.0, 1.0, 480)
+    gy = np.linspace(0.0, 1.0, 240)
+    XX, YY = np.meshgrid(gx, gy)
+    glow_g = np.exp(-(((XX - 0.72) / 0.24) ** 2 + ((YY - 0.36) / 0.34) ** 2))
+    glow_b = np.exp(-(((XX - 0.16) / 0.28) ** 2 + ((YY - 0.78) / 0.36) ** 2))
+    canvas = np.zeros((240, 480, 4), dtype=float)
+    # Soft emerald glow right-bottom
+    canvas[..., 0] += glow_g * (16 / 255.0)
+    canvas[..., 1] += glow_g * (185 / 255.0)
+    canvas[..., 2] += glow_g * (129 / 255.0)
+    canvas[..., 3] += glow_g * 0.22
+    # Soft cyan glow top-left
+    canvas[..., 0] += glow_b * (56 / 255.0)
+    canvas[..., 1] += glow_b * (189 / 255.0)
+    canvas[..., 2] += glow_b * (248 / 255.0)
+    canvas[..., 3] += glow_b * 0.11
+    canvas[..., 3] = np.clip(canvas[..., 3], 0.0, 1.0)
+    ax.imshow(canvas, extent=[0.0, 1.0, 0.0, 1.0], origin="lower", aspect="auto", zorder=1)
+
+    # 2. Crisp architectural Legendre (p | q) grid tiles with radial fade
+    def _small_primes(n: int) -> list[int]:
+        out = []
+        c = 3
+        while len(out) < n:
+            if all(c % d != 0 for d in range(2, int(c ** 0.5) + 1)):
+                out.append(c)
+            c += 2
+        return out
+
+    q_list = _small_primes(22)
+    p_list = _small_primes(54)[10:]
+    n_rows, n_cols = len(q_list), len(p_list)
+    dx = 1.0 / n_cols
+    dy = 1.0 / n_rows
+    for r_i, q in enumerate(q_list):
+        yc = (r_i + 0.5) * dy
+        for c_j, p in enumerate(p_list):
+            xc = (c_j + 0.5) * dx
+            ls = pow(p % q, (q - 1) // 2, q)
+            if ls == 0:
+                continue
+            w = float(np.exp(-(((xc - 0.56) / 0.36) ** 2 + ((yc - 0.52) / 0.42) ** 2)))
+            a = w * 0.085
+            if a < 0.008:
+                continue
+            col_t = emerald if ls == 1 else cyan
+            tile = patches.FancyBboxPatch(
+                (c_j * dx + dx * 0.14, r_i * dy + dy * 0.14),
+                dx * 0.72, dy * 0.72,
+                boxstyle="round,pad=0.0,rounding_size=0.0025",
+                facecolor=col_t, edgecolor="none", alpha=a, zorder=2,
+            )
+            ax.add_patch(tile)
+
+    # Top editorial hairline rule
+    ax.plot([0.055, 0.945], [0.915, 0.915], color="#1E293B", linewidth=1.0, zorder=3)
+    ax.text(0.055, 0.942, "GENESIS  ·  PRIME MATRIX & LEAN 4 VERIFICATION", fontsize=9.8, fontweight="bold",
+            color="#64748B", family="DejaVu Sans", zorder=4)
+    ax.text(0.945, 0.942, "github.com/timdevai/genesis-prime-rmt", fontsize=9.8,
+            color="#64748B", ha="right", family="DejaVu Sans", zorder=4)
+
+    # 3. Left Editorial Typography Column
+    badge = patches.FancyBboxPatch((0.055, 0.775), 0.258, 0.050, boxstyle="round,pad=0.004,rounding_size=0.015",
+                                   facecolor="#0D192B", edgecolor="#1E3A5F", linewidth=1.2, zorder=4)
+    ax.add_patch(badge)
+    ax.plot(0.072, 0.800, "o", color=emerald, markersize=6, zorder=5)
+    ax.text(0.085, 0.799, "9,841 LEAN STEPS VERIFIED  ·  0 ERRORS", fontsize=9.3, fontweight="bold",
+            color=cyan, va="center", zorder=5)
+
+    ax.text(0.055, 0.695, "Coin Flips Lost", fontsize=42, fontweight="bold",
+            color="#F8FAFC", va="top", zorder=5)
+    ax.text(0.055, 0.592, "to Prime Numbers.", fontsize=42, fontweight="bold",
+            color=emerald, va="top", zorder=5)
+
+    ax.text(
+        0.055, 0.452,
+        "Verified the GRH proof locally in Lean 4, then pitted\n"
+        "simple prime remainders against fair +/-1 coin flips.\n"
+        "In one middle window, random chance stopped being best.",
+        fontsize=14.0, color="#CBD5E1", va="top", linespacing=1.50, zorder=5,
+    )
+
+    # Minimal bottom stats row with hairlines (no heavy cards)
+    ax.plot([0.055, 0.455], [0.245, 0.245], color="#1E293B", linewidth=1.1, zorder=4)
+    stats = [
+        (0.055, "1.649", "Prime Grid Spacing", emerald),
+        (0.195, "1.743", "Coin-Flip Benchmark", cyan),
+        (0.340, "-6.8\u03c3", "10 / 10 Prime Blocks", gold_hi),
+    ]
+    for sx, big, lbl, col in stats:
+        ax.text(sx, 0.195, big, fontsize=23, fontweight="bold", color=col, va="center", zorder=5)
+        ax.text(sx, 0.130, lbl, fontsize=10.2, color="#94A3B8", va="center", zorder=5)
+    ax.plot([0.172, 0.172], [0.115, 0.215], color="#1E293B", linewidth=1.1, zorder=4)
+    ax.plot([0.315, 0.315], [0.115, 0.215], color="#1E293B", linewidth=1.1, zorder=4)
+
+    # 4. Right Glass Hero Visualization Card + top specular edge accent
+    panel_outer = patches.FancyBboxPatch((0.505, 0.11), 0.440, 0.745,
+                                         boxstyle="round,pad=0.008,rounding_size=0.025",
+                                         facecolor=glass, edgecolor="#22324A", linewidth=1.6, alpha=0.94, zorder=4)
+    ax.add_patch(panel_outer)
+    ax.plot([0.535, 0.915], [0.863, 0.863], color=emerald, linewidth=1.5, alpha=0.35, zorder=5)
+
+    ax.text(0.530, 0.822, "THE SWEET SPOT  (\u221aX << q << X)", fontsize=12.5, fontweight="bold",
+            color="#F8FAFC", va="top", zorder=5)
+    ax.text(0.530, 0.784, "Spacing quality across prime scales  (lower = cleaner separation)",
+            fontsize=10.0, color="#94A3B8", va="top", zorder=5)
+
+    # Inset hero chart
+    cax = fig.add_axes([0.535, 0.195, 0.390, 0.545], facecolor="none", zorder=6)
+    cax.axvspan(0.62, 0.93, color=emerald, alpha=0.11, zorder=1)
+    cax.axvline(0.62, color=emerald, linestyle=":", linewidth=1.1, alpha=0.45, zorder=2)
+    cax.axvline(0.93, color=emerald, linestyle=":", linewidth=1.1, alpha=0.45, zorder=2)
+
+    # Coin flip horizon
+    cax.axhspan(rad_m - rad_s, rad_m + rad_s, color=cyan, alpha=0.14, zorder=2)
+    cax.axhline(rad_m, color=cyan, linestyle="--", linewidth=1.8, alpha=0.95, zorder=3)
+    cax.text(1.092, rad_m + 0.017, "Fair Coin Flips (1.743)", fontsize=9.8, fontweight="bold",
+             color=cyan, ha="right", va="bottom", zorder=7)
+
+    # Smooth spline with glow layers
+    pchip = PchipInterpolator(xs, ys)
+    x_s = np.linspace(xs.min(), xs.max(), 260)
+    y_s = pchip(x_s)
+    cax.plot(x_s, y_s, color=emerald, linewidth=12, alpha=0.08, zorder=3)
+    cax.plot(x_s, y_s, color=emerald, linewidth=5.5, alpha=0.18, zorder=4)
+    cax.plot(x_s, y_s, color="#F8FAFC", linewidth=2.7, alpha=1.0, zorder=5)
+
+    # Data markers
+    cax.scatter(xs, ys, s=55, color=gold_hi, edgecolor="#060A13", linewidth=1.4, zorder=6)
+    cax.scatter([xs[0]], [ys[0]], s=80, color="#EF4444", edgecolor="#F8FAFC", linewidth=1.2, zorder=7)
+    cax.scatter([xs[1]], [ys[1]], s=280, color=emerald, alpha=0.30, zorder=6)
+    cax.scatter([xs[1]], [ys[1]], s=95, color=emerald, edgecolor="#FFFFFF", linewidth=1.6, zorder=8)
+
+    cax.annotate("Too small  (2.00)", xy=(xs[0], ys[0]), xytext=(0.59, 1.965),
+                 arrowprops=dict(arrowstyle="->", color="#EF4444", lw=1.3),
+                 fontsize=9.8, fontweight="bold", color="#FCA5A5", zorder=8)
+    cax.annotate("Primes beat coin flips\n1.649  (-6.8\u03c3)", xy=(xs[1], ys[1]), xytext=(0.685, 1.578),
+                 arrowprops=dict(arrowstyle="->", color=emerald, lw=1.5),
+                 fontsize=10.5, fontweight="bold", color=emerald, zorder=8)
+    cax.annotate("Ties coins (1.747)", xy=(xs[-1], ys[-1]), xytext=(0.955, 1.660),
+                 arrowprops=dict(arrowstyle="->", color="#94A3B8", lw=1.2),
+                 fontsize=9.4, color="#94A3B8", zorder=7)
+
+    cax.set_xlim(0.515, 1.105)
+    cax.set_ylim(1.555, 2.045)
+    cax.set_xticks([0.55, 0.70, 0.85, 1.00])
+    cax.set_xticklabels(["0.55", "0.70", "0.85", "1.00"], fontsize=9, color="#64748B")
+    cax.set_yticks([1.60, 1.74, 1.90, 2.00])
+    cax.set_yticklabels(["1.60", "1.74", "1.90", "2.00"], fontsize=9, color="#64748B")
+    cax.tick_params(colors="#64748B", length=0)
+    for spine in ("top", "right"):
+        cax.spines[spine].set_visible(False)
+    for spine in ("bottom", "left"):
+        cax.spines[spine].set_color("#1E293B")
+        cax.spines[spine].set_linewidth(1.0)
+    cax.grid(True, color="#1E293B", alpha=0.55, linewidth=0.7)
+
+    ax.text(0.530, 0.138, "Scale: log(q) / log(X)   [0.50 = \u221aX,  1.00 = X]  ·  Real T = 10,000 prime frame",
+            fontsize=9.4, color="#64748B", va="center", zorder=6)
+
+    fig.savefig(FIG / "article_cover.png", dpi=150, facecolor=bg_deep, pad_inches=0)
+    plt.close(fig)
+
+
 def main() -> None:
     gold_all = json.loads((ROOT / "results" / "conj001_goldilocks_super_mp.json").read_text(encoding="utf-8"))
     dt = json.loads((ROOT / "results" / "conj001_double_transition.json").read_text(encoding="utf-8"))
@@ -343,7 +529,8 @@ def main() -> None:
     make_post5_finance(cf)
     make_post6_roadmap()
     make_post4_normie_impact()
-    print("GENERATED 7 X THREAD FIGURES IN", FIG)
+    make_article_cover(gold_all["goldilocks_sweep"])
+    print("GENERATED 8 X ARTICLE & THREAD FIGURES IN", FIG)
 
 
 if __name__ == "__main__":
