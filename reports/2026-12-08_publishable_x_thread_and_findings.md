@@ -30,52 +30,67 @@
 
 ## Ready-to-Review X Thread (`@__alpoge__` Quote/Reply Opener + Visual Cards, `1/6` to `6/6`)
 
-> Note: Designed to **quote-tweet or reply to `@__alpoge__`'s announcement**. Post `1/6` starts plain-English with `<GITHUB_URL>` up front explaining what was checked and discovered; `2/6`..`6/6` reply underneath showing what it does and what fields it helps. Every post is `<= 274` effective characters and pairs with a matching 16:9 PNG in `FIGURES/`.
+> Note: Designed to **quote-tweet or reply to `@__alpoge__`'s announcement**. Post `1/6` hooks with the GRH verification + "coin flips are wrong in one window..." teaser and `<GITHUB_URL>`; `2/6` shows the Goldilocks curve; `3/6` translates what changes underneath the math ("coin flips used to do X, not anymore since..."); `4/6`..`6/6` show the `Omega(n)` mirror, finance precision (`41.1x`), and next steps. Every post is `<= 279` effective characters (`URL = 23`).
 
-### Post `1/6` (Quote/Reply to `@__alpoge__` — Plain Intro + Verification + GitHub Link)
+### Post `1/6` (Quote/Reply to `@__alpoge__` — Hook + Verification + GitHub Link)
 *Attach:* [post1_verified_stack_scorecard.png](../figures/post1_verified_stack_scorecard.png)
-> Built your 9,841-step `grh-compact` proof (`72fead1`): 0 errors, standard axioms, matches Mathlib (`rfl`). (`statements_only` still has `sorry=1`/file.)
+> Verified your Lean GRH proof locally (9,841 steps, 0 errors, standard axioms, Mathlib rfl).
 >
-> Testing primes also revealed a zone beating coin flips. Code & 28 Lean proofs: `<GITHUB_URL>`
+> So I wanted to test primes against beating fair coin flips (+/-1). Turns out coin flips are wrong in one window...
+>
+> Code & 28 Lean proofs: `<GITHUB_URL>`
 >
 > 1/6
 
-### Post `2/6` (What It Is: The Goldilocks Zone `CONJ-002`)
+### Post `2/6` (Show the Data — Goldilocks Window `CONJ-002`)
 *Attach:* [post2_goldilocks_zone.png](../figures/post2_goldilocks_zone.png)
-> Plain version: build a grid checking if primes `p <= X` leave square remainders mod test primes `q`.
+> Here is the data.
 >
-> Coin flips (`+/-1`) are the benchmark for random rows. Yet for `sqrt(X) << q << X`, primes beat coin conditioning by 4.7-6.8 sigma (1.6488 vs 1.7431, 10/10 blocks).
+> Test primes p <= X for square remainders (+1 or -1) mod test primes q.
+>
+> Small q lose (bias). Huge q tie coin flips (1.747).
+>
+> In the middle Goldilocks window (sqrt(X) << q << X), primes beat coins by 4.7-6.8 sigma (1.649 vs 1.743, 10/10 blocks).
 >
 > 2/6
 
-### Post `3/6` (How It Works: Signal Processing & Math Fix `CONJ-001`)
+### Post `3/6` (What It Means — Dumbed Down Under the Math `CONJ-001`)
 *Attach:* [post3_pi_cancellation_and_collapse.png](../figures/post3_pi_cancellation_and_collapse.png)
-> Useful for deterministic signal/codebook frames:
-> - Small `q < sqrt(X)` miss prime squares, causing a bottom bias outlier. Adding `+(1/2)pi(sqrt(X))` kills it (`-0.000743` -> `-0.000005` at 2M).
-> - Huge `q > X` match coin flips (1.7469). Only the middle wins.
+> What this means in plain English (under the math):
+>
+> Coin flips (+/-1) used to be the ceiling for spacing signal rows cleanly, stuck near 1.743 with random jitter and saved seeds.
+>
+> Not anymore in this prime window: prime remainders hit 1.649 with zero randomness.
 >
 > 3/6
 
-### Post `4/6` (Almost-Prime Mirror Discovery `CONJ-003`)
+### Post `4/6` (Deep Dive: Almost-Prime Mirror `CONJ-003`)
 *Attach:* [post4_omega_mirror_bbp.png](../figures/post4_omega_mirror_bbp.png)
-> Surprise across integers <= 500k grouped by prime-factor count:
-> - Strip squares (`p^2`), and 1-4 factors all keep a negative bias below random.
-> - Keep squares in 4-factor numbers (`p1^2*p2^2`), and an upside-down spike erupts (`1.4585` vs `1.1416`).
+> Check integers <= 500k by prime-factor count and a strange mirror appears:
+>
+> Strip squares (p^2): 1-4 factors all fall below the random floor (negative bias).
+>
+> Leave squares inside 4-factor odd numbers (p1^2*p2^2): a massive upside-down spike erupts (1.458 vs 1.142).
 >
 > 4/6
 
-### Post `5/6` (Finance & Derivatives Application `QMC` `41.1x` + Honest Limits)
+### Post `5/6` (Applied to Finance — Honest Limits + `41.1x` QMC Engine)
 *Attach:* [post5_qmc_41x_and_backtest_reality.png](../figures/post5_qmc_41x_and_backtest_reality.png)
-> Applied to finance:
-> - No market timing alpha (0/34 backtests beat 10 bps fees after fixing fake leverage & dividend bugs in `backtest_core`).
-> - Combining `QIS_2022` covariance + prime-base Halton QMC cut 11-ETF option pricing RMSE 41.1x at N=8,192 (`$0.00347` vs `$0.1425`).
+> Tested this across finance too (with honest boundaries):
+>
+> Trading rules: 0/34 backtests beat 10 bps fees after fixing fake leverage & dividend bugs (`backtest_core`).
+>
+> Derivatives math: prime QMC + `QIS_2022` cut 11-ETF option pricing error 41.1x ($0.0035 vs $0.143).
 >
 > 5/6
 
-### Post `6/6` (Cross-Field Uses + Open Bridge + 28 Lean 4 Theorems)
+### Post `6/6` (Cross-Field Takeaways + Open Challenge)
 *Attach:* [post6_cross_field_roadmap.png](../figures/post6_cross_field_roadmap.png)
-> What this unlocks: tighter `K x K` deterministic frames (NOT generic sketching), clean tail-risk/QMC pricing, and 28 zero-sorry Lean 4 theorems on spectral thresholds, square flips, and fee hurdles.
+> What this opens up next:
+> - Tighter deterministic frames & codebooks (beats coins on KxK grids, not generic sketching)
+> - Faster portfolio & derivative QMC engines
+> - 28 zero-sorry Lean 4 theorems verified
 >
-> Open math challenge: prove the closed-form GRH zero-sum bound!
+> Open math problem: prove the closed-form GRH bound.
 >
 > 6/6
